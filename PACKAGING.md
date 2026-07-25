@@ -68,7 +68,7 @@ The Debian package installs:
 ## Dependencies
 
 The package depends on:
-- `python3-pyqt6` - GUI framework
+- `python3-pyqt5` - GUI framework
 - `turbovnc` - VNC client (must be installed separately)
 
 ## GitHub Releases
@@ -112,7 +112,8 @@ Edit `debian/control` to modify:
 Update version in:
 - `debian/changelog`
 - `setup.py`
-- `src/main.py` (if needed)
+- `src/turbovncui/__init__.py`
+- `README.md` (installation example, if needed)
 
 ## Troubleshooting
 

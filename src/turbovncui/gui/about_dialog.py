@@ -60,6 +60,8 @@ class AboutDialog(QDialog):
         features_text.setPlainText(
             "Features:\n"
             "• Connection management (add, edit, delete)\n"
+            "• Drag-and-drop reordering of connections\n"
+            "• Full-screen span mode (single or all monitors)\n"
             "• Persistent storage of connection settings\n"
             "• One-click connection to VNC servers\n"
             "• Remembers last used connection\n"

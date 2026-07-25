@@ -6,13 +6,14 @@ TurboVNC UI - A graphical frontend for TurboVNC
 import sys
 from PyQt5.QtWidgets import QApplication
 from turbovncui.gui.main_window import MainWindow
+import turbovncui
 
 
 def main():
     """Main application entry point."""
     app = QApplication(sys.argv)
     app.setApplicationName("TurboVNC UI")
-    app.setApplicationVersion("1.0.0")
+    app.setApplicationVersion(turbovncui.__version__)
     
     # Set application style
     app.setStyle("Fusion")

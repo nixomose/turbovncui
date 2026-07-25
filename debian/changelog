@@ -1,3 +1,13 @@
+turbovncui (9.0.0-1) unstable; urgency=medium
+
+  * Drag-and-drop reordering of connections with persistent order
+  * Full-screen span mode: single monitor (-Span Primary) or all monitors (-Span All)
+  * Removed unused Display field from connection dialogs
+  * Fixed ApplicationVersion to use package __version__
+  * Updated documentation for PyQt5 and new features
+
+ -- TurboVNC UI Developer <nixomose@gmail.com>  Sat, 25 Jul 2026 18:42:00 -0400
+
 turbovncui (8.0.0-1) unstable; urgency=medium
 
   * Added TurboVNC username parameter support (-User flag)
@@ -9,4 +19,4 @@ turbovncui (8.0.0-1) unstable; urgency=medium
   * Improved compatibility with Ubuntu TurboVNC installations
   * Complete Debian package support
 
- -- TurboVNC UI Developer <nixomose@gmail.com>  Sat, 2 Aug 2025 21:00:00 +0000 
+ -- TurboVNC UI Developer <nixomose@gmail.com>  Sat, 2 Aug 2025 21:00:00 +0000
