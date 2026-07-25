@@ -1,8 +1,11 @@
 from PyQt5.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QFormLayout,
-    QLineEdit, QSpinBox, QPushButton, QMessageBox
+    QLineEdit, QSpinBox, QPushButton, QMessageBox,
+    QRadioButton, QButtonGroup, QWidget
 )
-from turbovncui.models.connection import Connection
+from turbovncui.models.connection import (
+    Connection, SPAN_PRIMARY, SPAN_ALL
+)
 
 
 class ConnectionDialog(QDialog):
@@ -50,10 +53,23 @@ class ConnectionDialog(QDialog):
         self.username_edit.setPlaceholderText("Enter username (optional)")
         form_layout.addRow("Username:", self.username_edit)
         
-        # Display
-        self.display_edit = QLineEdit()
-        self.display_edit.setPlaceholderText("Enter display (optional)")
-        form_layout.addRow("Display:", self.display_edit)
+        # Full-screen span mode (TurboVNC -Span)
+        span_widget = QWidget()
+        span_layout = QHBoxLayout(span_widget)
+        span_layout.setContentsMargins(0, 0, 0, 0)
+        
+        self.span_group = QButtonGroup(self)
+        self.single_monitor_radio = QRadioButton("Single monitor")
+        self.all_monitors_radio = QRadioButton("All monitors")
+        self.single_monitor_radio.setChecked(True)
+        self.span_group.addButton(self.single_monitor_radio)
+        self.span_group.addButton(self.all_monitors_radio)
+        
+        span_layout.addWidget(self.single_monitor_radio)
+        span_layout.addWidget(self.all_monitors_radio)
+        span_layout.addStretch()
+        
+        form_layout.addRow("Full-screen span:", span_widget)
         
         layout.addLayout(form_layout)
         
@@ -88,8 +104,16 @@ class ConnectionDialog(QDialog):
         if self.connection.username:
             self.username_edit.setText(self.connection.username)
         
-        if self.connection.display:
-            self.display_edit.setText(self.connection.display)
+        if self.connection.span == SPAN_ALL:
+            self.all_monitors_radio.setChecked(True)
+        else:
+            self.single_monitor_radio.setChecked(True)
+    
+    def get_span(self) -> str:
+        """Get the selected TurboVNC Span value."""
+        if self.all_monitors_radio.isChecked():
+            return SPAN_ALL
+        return SPAN_PRIMARY
     
     def get_connection(self) -> Connection:
         """Get the connection from the form data."""
@@ -97,14 +121,13 @@ class ConnectionDialog(QDialog):
         host = self.host_edit.text().strip()
         port = self.port_spin.value()
         username = self.username_edit.text().strip() or None
-        display = self.display_edit.text().strip() or None
         
         return Connection(
             name=name,
             host=host,
             port=port,
             username=username,
-            display=display
+            span=self.get_span()
         )
     
     def accept(self):
@@ -119,4 +142,4 @@ class ConnectionDialog(QDialog):
         """Get connection data and old name (for editing)."""
         connection = self.get_connection()
         old_name = self.connection.name if self.is_editing else None
-        return connection, old_name 
+        return connection, old_name

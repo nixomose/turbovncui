@@ -34,6 +34,9 @@ class VNCLaucher:
             if connection.username:
                 cmd.extend(["-User", connection.username])
             
+            # Full-screen span mode: Primary (single) or All monitors
+            cmd.extend(["-Span", connection.span])
+            
             # Add the connection string
             cmd.append(connection.get_connection_string())
             

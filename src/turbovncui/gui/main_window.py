@@ -1,14 +1,24 @@
 from PyQt5.QtWidgets import (
     QMainWindow, QVBoxLayout, QHBoxLayout, QWidget,
     QPushButton, QListWidget, QListWidgetItem, QMessageBox,
-    QLabel
+    QLabel, QAbstractItemView
 )
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, pyqtSignal
 from turbovncui.utils.database import ConnectionDatabase
 from turbovncui.utils.vnc_launcher import VNCLaucher
 from turbovncui.gui.connection_dialog import ConnectionDialog
 from turbovncui.gui.about_dialog import AboutDialog
 import turbovncui
+
+
+class ReorderableListWidget(QListWidget):
+    """List widget that emits a signal after an internal drag-and-drop move."""
+    
+    order_changed = pyqtSignal()
+    
+    def dropEvent(self, event):
+        super().dropEvent(event)
+        self.order_changed.emit()
 
 
 class MainWindow(QMainWindow):
@@ -45,9 +55,13 @@ class MainWindow(QMainWindow):
         )
         layout.addWidget(title_label)
         
-        # Connection list
-        self.connection_list = QListWidget()
+        # Connection list (drag to reorder)
+        self.connection_list = ReorderableListWidget()
+        self.connection_list.setDragDropMode(QAbstractItemView.InternalMove)
+        self.connection_list.setDefaultDropAction(Qt.MoveAction)
+        self.connection_list.setSelectionMode(QAbstractItemView.SingleSelection)
         self.connection_list.itemDoubleClicked.connect(self.connect_to_double_clicked)
+        self.connection_list.order_changed.connect(self.on_connections_reordered)
         layout.addWidget(self.connection_list)
         
         # Button layout
@@ -133,6 +147,22 @@ class MainWindow(QMainWindow):
             item = QListWidgetItem(str(connection))
             item.setData(Qt.UserRole, connection.name)
             self.connection_list.addItem(item)
+    
+    def on_connections_reordered(self):
+        """Persist connection order after a drag-and-drop reorder."""
+        ordered = []
+        for i in range(self.connection_list.count()):
+            name = self.connection_list.item(i).data(Qt.UserRole)
+            connection = next(
+                (c for c in self.connections if c.name == name), None
+            )
+            if connection:
+                ordered.append(connection)
+        
+        if ordered:
+            self.connections = ordered
+            self.db.save_connections(ordered)
+            self.statusBar().showMessage("Connection order updated")
     
     def add_connection(self):
         """Add a new connection."""
