@@ -28,7 +28,7 @@ class VNCLaucher:
         """Launch TurboVNC with the specified connection."""
         try:
             # Build the command
-            cmd = [self.turbovnc_path]
+            cmd = [self.turbovnc_path, "-MenuKey=F1"]
             
             # Add username parameter if specified
             if connection.username:
@@ -108,4 +108,4 @@ class VNCLaucher:
     
     def get_detected_path(self) -> str:
         """Get the detected TurboVNC binary path."""
-        return self.turbovnc_path 
+        return self.turbovnc_path

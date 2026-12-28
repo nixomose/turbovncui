@@ -1,6 +1,7 @@
 Source: turbovncui
 Section: utils
 Priority: optional
+Rules-Requires-Root: no
 Maintainer: TurboVNC UI Developer <nixomose@gmail.com>
 Build-Depends: debhelper (>= 13), dh-python, python3-all, python3-setuptools
 Standards-Version: 4.6.0
@@ -25,4 +26,4 @@ Description: Graphical frontend for TurboVNC
   * One-click connection to VNC servers
   * Remembers last used connection
   * Modern PyQt5-based interface
-  * Compatible with XFCE and other desktop environments 
+  * Compatible with XFCE and other desktop environments

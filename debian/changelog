@@ -1,3 +1,9 @@
+turbovncui (10.0.0-1) unstable; urgency=medium
+
+  * Set the TurboVNC viewer menu hotkey to F1 for all profiles.
+
+ -- TurboVNC UI Developer <nixomose@gmail.com>  Mon, 28 Dec 2026 12:02:29 -0500
+
 turbovncui (9.0.0-1) unstable; urgency=medium
 
   * Drag-and-drop reordering of connections with persistent order

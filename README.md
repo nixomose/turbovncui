@@ -53,7 +53,7 @@ The application provides a clean interface with:
 Download the `.deb` from the [GitHub Releases](https://github.com/nixomose/turbovncui/releases) page and install:
 
 ```bash
-sudo dpkg -i turbovncui_9.0.0-1_all.deb
+sudo dpkg -i turbovncui_10.0.0-1_all.deb
 sudo apt-get install -f
 ```
 
@@ -106,12 +106,14 @@ The application stores all data in `~/.config/turbovncui/`:
 
 ## TurboVNC Integration
 
+All profiles launch with the viewer menu hotkey set to F1.
+
 This application is designed to work with TurboVNC's command-line interface. It launches connections using the format:
 
 ```bash
-vncviewer -User username -Span Primary host:port
+vncviewer -MenuKey=F1 -User username -Span Primary host:port
 # or
-vncviewer -User username -Span All host:port
+vncviewer -MenuKey=F1 -User username -Span All host:port
 ```
 
 Make sure TurboVNC is installed and `vncviewer` is available in your PATH (or at `/opt/TurboVNC/bin/vncviewer`).
