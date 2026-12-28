@@ -12,6 +12,7 @@ export DH_OPTIONS
 
 override_dh_auto_install:
 	dh_auto_install
+	install -m 755 debian/turbovncui-launcher debian/turbovncui/usr/bin/turbovncui
 	
 	# Install desktop file
 	mkdir -p debian/turbovncui/usr/share/applications

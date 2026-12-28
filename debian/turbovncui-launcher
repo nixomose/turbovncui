@@ -1,0 +1,12 @@
+#!/usr/bin/python3 -I
+"""Launch the Debian-installed copy of TurboVNC UI."""
+import sys
+from pathlib import Path
+
+# Prefer the package shipped alongside this launcher over local Python installs.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib/python3/dist-packages"))
+
+from turbovncui.main import main
+
+if __name__ == "__main__":
+    main()
