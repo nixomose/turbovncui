@@ -7,7 +7,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="turbovncui",
-    version="10.0.1",
+    version="11.0.0",
     description="A graphical frontend for TurboVNC",
     author="TurboVNC UI Developer",
     package_dir={"": "src"},

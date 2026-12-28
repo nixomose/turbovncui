@@ -53,7 +53,7 @@ The application provides a clean interface with:
 Download the `.deb` from the [GitHub Releases](https://github.com/nixomose/turbovncui/releases) page and install:
 
 ```bash
-sudo dpkg -i turbovncui_10.0.1-1_all.deb
+sudo dpkg -i turbovncui_11.0.0-1_all.deb
 sudo apt-get install -f
 ```
 

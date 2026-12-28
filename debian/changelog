@@ -1,3 +1,9 @@
+turbovncui (11.0.0-1) unstable; urgency=medium
+
+  * Ship the isolated Debian launcher so upgrades load the installed app.
+
+ -- TurboVNC UI Developer <nixomose@gmail.com>  Mon, 28 Dec 2026 12:19:04 -0500
+
 turbovncui (10.0.1-1) unstable; urgency=medium
 
   * Run the Debian-installed app independently of stale Python checkouts.
